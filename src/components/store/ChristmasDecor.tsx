@@ -7,18 +7,18 @@ type Props = {
 };
 
 const SNOWFLAKES = [
-  { left: "6%", delay: "0s", duration: "14s", size: 3, opacity: 0.45 },
-  { left: "14%", delay: "2.2s", duration: "17s", size: 4, opacity: 0.35 },
-  { left: "22%", delay: "5s", duration: "13s", size: 2, opacity: 0.5 },
-  { left: "31%", delay: "1s", duration: "16s", size: 3, opacity: 0.4 },
-  { left: "40%", delay: "7s", duration: "15s", size: 5, opacity: 0.3 },
-  { left: "48%", delay: "3.4s", duration: "18s", size: 2, opacity: 0.55 },
-  { left: "57%", delay: "0.8s", duration: "12s", size: 4, opacity: 0.35 },
-  { left: "66%", delay: "4.5s", duration: "16s", size: 3, opacity: 0.45 },
-  { left: "74%", delay: "6.2s", duration: "14s", size: 2, opacity: 0.4 },
-  { left: "82%", delay: "1.6s", duration: "19s", size: 4, opacity: 0.3 },
-  { left: "90%", delay: "8s", duration: "13s", size: 3, opacity: 0.5 },
-  { left: "96%", delay: "2.8s", duration: "15s", size: 2, opacity: 0.35 },
+  { left: "6%", delay: "0s", duration: "14s", size: 5, opacity: 0.75 },
+  { left: "14%", delay: "2.2s", duration: "17s", size: 7, opacity: 0.65 },
+  { left: "22%", delay: "5s", duration: "13s", size: 4, opacity: 0.8 },
+  { left: "31%", delay: "1s", duration: "16s", size: 6, opacity: 0.7 },
+  { left: "40%", delay: "7s", duration: "15s", size: 8, opacity: 0.55 },
+  { left: "48%", delay: "3.4s", duration: "18s", size: 4, opacity: 0.85 },
+  { left: "57%", delay: "0.8s", duration: "12s", size: 6, opacity: 0.7 },
+  { left: "66%", delay: "4.5s", duration: "16s", size: 5, opacity: 0.75 },
+  { left: "74%", delay: "6.2s", duration: "14s", size: 4, opacity: 0.8 },
+  { left: "82%", delay: "1.6s", duration: "19s", size: 7, opacity: 0.6 },
+  { left: "90%", delay: "8s", duration: "13s", size: 5, opacity: 0.8 },
+  { left: "96%", delay: "2.8s", duration: "15s", size: 4, opacity: 0.7 },
 ] as const;
 
 /**

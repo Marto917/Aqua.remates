@@ -94,52 +94,60 @@ body {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
+  background: #fff;
+  box-shadow:
+    0 0 6px rgba(255, 255, 255, 0.95),
+    0 0 12px rgba(255, 255, 255, 0.45);
 }
 
 .aqua-xmas-corner {
   position: absolute;
-  width: 88px;
-  height: 88px;
-  opacity: 0.55;
+  width: 140px;
+  height: 140px;
+  opacity: 0.92;
   background:
-    radial-gradient(circle at 30% 30%, rgba(253, 224, 71, 0.55) 0 3px, transparent 4px),
-    radial-gradient(circle at 58% 42%, rgba(248, 113, 113, 0.45) 0 4px, transparent 5px),
-    radial-gradient(circle at 42% 62%, rgba(74, 222, 128, 0.4) 0 3px, transparent 4px),
-    radial-gradient(circle at 70% 70%, rgba(253, 224, 71, 0.35) 0 2px, transparent 3px);
-  filter: blur(0.2px);
+    radial-gradient(circle at 28% 28%, rgba(253, 224, 71, 0.95) 0 7px, transparent 9px),
+    radial-gradient(circle at 58% 38%, rgba(239, 68, 68, 0.9) 0 9px, transparent 11px),
+    radial-gradient(circle at 40% 62%, rgba(34, 197, 94, 0.88) 0 8px, transparent 10px),
+    radial-gradient(circle at 72% 68%, rgba(253, 224, 71, 0.75) 0 5px, transparent 7px),
+    radial-gradient(circle at 52% 78%, rgba(248, 113, 113, 0.7) 0 4px, transparent 6px);
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.18));
 }
 
 .aqua-xmas-corner--tl {
-  top: 4.5rem;
-  left: 0.25rem;
+  top: 4.25rem;
+  left: 0.15rem;
 }
 
 .aqua-xmas-corner--tr {
-  top: 4.5rem;
-  right: 0.25rem;
+  top: 4.25rem;
+  right: 0.15rem;
   transform: scaleX(-1);
 }
 
 @media (max-width: 640px) {
   .aqua-xmas-corner {
-    width: 56px;
-    height: 56px;
-    opacity: 0.4;
+    width: 96px;
+    height: 96px;
+    opacity: 0.85;
   }
 
   .aqua-xmas-corner--tl,
   .aqua-xmas-corner--tr {
-    top: 4rem;
+    top: 3.75rem;
   }
 }
 
-/* Ambiente general */
+/* Ambiente general: base más oscura para que la nieve contraste */
 .aqua-xmas {
+  background-color: #c5d0ce !important;
   background-image:
-    radial-gradient(ellipse 90% 55% at 12% -10%, rgba(185, 28, 28, 0.14), transparent 55%),
-    radial-gradient(ellipse 80% 50% at 92% -8%, rgba(21, 128, 61, 0.14), transparent 52%),
-    radial-gradient(ellipse 50% 35% at 50% 0%, rgba(202, 138, 4, 0.1), transparent 60%),
-    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(20, 184, 166, 0.08), transparent 55%);
+    radial-gradient(ellipse 95% 60% at 8% -8%, rgba(153, 27, 27, 0.34), transparent 58%),
+    radial-gradient(ellipse 90% 55% at 94% -6%, rgba(21, 128, 61, 0.32), transparent 55%),
+    radial-gradient(ellipse 55% 40% at 50% 0%, rgba(180, 83, 9, 0.2), transparent 62%),
+    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(15, 23, 42, 0.12), transparent 55%),
+    linear-gradient(180deg, #b8c5c3 0%, #c9d4d2 40%, #d2dcd9 100%);
+  background-attachment: fixed;
 }
 
 .aqua-xmas .sticky.top-0 {
