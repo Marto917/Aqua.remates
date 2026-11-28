@@ -50,7 +50,7 @@ export function ChristmasDecor({ enabled }: Props) {
           <span className="aqua-xmas-sparkle" aria-hidden>
             ✦
           </span>
-          Temporada de remates — regalos con precio claro
+          Temporada navideña — regalos al mejor precio
           <span className="aqua-xmas-sparkle" aria-hidden>
             ✦
           </span>
