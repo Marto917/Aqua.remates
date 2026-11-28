@@ -15,6 +15,10 @@ const schema = z.object({
   storeInstagram: optionalText,
   storeTiktok: optionalText,
   storeAddress: optionalText,
+  branchCentralName: optionalText,
+  branchSecondaryName: optionalText,
+  branchSecondaryAddress: optionalText,
+  christmasDecorEnabled: z.boolean().optional(),
 });
 
 export async function POST(req: Request) {
@@ -37,6 +41,12 @@ export async function POST(req: Request) {
       storeInstagram: normalizeSocialUrl(parsed.data.storeInstagram, "instagram"),
       storeTiktok: normalizeSocialUrl(parsed.data.storeTiktok, "tiktok"),
       storeAddress: parsed.data.storeAddress,
+      branchCentralName: parsed.data.branchCentralName ?? "Casa central",
+      branchSecondaryName: parsed.data.branchSecondaryName,
+      branchSecondaryAddress: parsed.data.branchSecondaryAddress,
+      ...(typeof parsed.data.christmasDecorEnabled === "boolean"
+        ? { christmasDecorEnabled: parsed.data.christmasDecorEnabled }
+        : {}),
     },
   });
 

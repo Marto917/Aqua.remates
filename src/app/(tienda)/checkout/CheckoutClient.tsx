@@ -669,24 +669,32 @@ export function CheckoutClient({
                       <p>
                         Zona: <strong>{shippingQuote.zoneLabel}</strong>
                       </p>
-                      <p className="mt-1">
-                        Envío:{" "}
-                        {shippingQuote.freeShipping ? (
-                          <span className="font-semibold text-emerald-700">
-                            Gratis
-                            {shippingQuote.freeShippingReason
-                              ? ` (${shippingQuote.freeShippingReason})`
-                              : ""}
-                          </span>
-                        ) : (
-                          <strong>
-                            {shippingQuote.shippingAmount.toLocaleString("es-AR", {
-                              style: "currency",
-                              currency: "ARS",
-                            })}
-                          </strong>
-                        )}
-                      </p>
+                      {shippingQuote.requiresAgreement ? (
+                        <p className="mt-1 text-amber-900">
+                          <strong>Acuerdo entre partes.</strong>{" "}
+                          {shippingQuote.agreementNote ??
+                            "Te contactamos para coordinar el costo del envío."}
+                        </p>
+                      ) : (
+                        <p className="mt-1">
+                          Envío:{" "}
+                          {shippingQuote.freeShipping ? (
+                            <span className="font-semibold text-emerald-700">
+                              Gratis
+                              {shippingQuote.freeShippingReason
+                                ? ` (${shippingQuote.freeShippingReason})`
+                                : ""}
+                            </span>
+                          ) : (
+                            <strong>
+                              {shippingQuote.shippingAmount.toLocaleString("es-AR", {
+                                style: "currency",
+                                currency: "ARS",
+                              })}
+                            </strong>
+                          )}
+                        </p>
+                      )}
                     </>
                   ) : null}
                 </div>
@@ -809,15 +817,17 @@ export function CheckoutClient({
             <span>{subtotalDisplay}</span>
           </div>
           {shippingMethod === "DELIVERY" && shippingQuote && !shippingQuote.error ? (
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between gap-3 text-slate-600">
               <span>Envío ({shippingQuote.zoneLabel})</span>
-              <span>
-                {shippingQuote.freeShipping
-                  ? "Gratis"
-                  : shippingQuote.shippingAmount.toLocaleString("es-AR", {
-                      style: "currency",
-                      currency: "ARS",
-                    })}
+              <span className="text-right">
+                {shippingQuote.requiresAgreement
+                  ? "A coordinar"
+                  : shippingQuote.freeShipping
+                    ? "Gratis"
+                    : shippingQuote.shippingAmount.toLocaleString("es-AR", {
+                        style: "currency",
+                        currency: "ARS",
+                      })}
               </span>
             </div>
           ) : null}

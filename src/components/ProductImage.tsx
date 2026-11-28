@@ -19,12 +19,16 @@ type Props = {
   priority?: boolean;
 };
 
+/**
+ * Imagen de producto en tienda.
+ * Default object-contain: las capturas de ML / fotos apaisadas se ven enteras, sin zoom ni recorte.
+ */
 export function ProductImage({
   src,
   alt,
   position = "50% 50%",
   scale = 1,
-  className = "object-cover",
+  className = "object-contain object-center",
   fill = true,
   sizes = "(max-width: 640px) 100vw, 400px",
   priority = false,

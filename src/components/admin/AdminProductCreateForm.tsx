@@ -309,6 +309,10 @@ export function AdminProductCreateForm({ initialError, supplierNames = [], categ
               className="sr-only"
             />
           </label>
+          <p className="mt-1 text-xs text-slate-500">
+            Preferí foto del artículo, no captura de pantalla de ML. Se muestra completa (sin
+            recorte).
+          </p>
         </div>
         <ProductBarcodesEditor
           key={barcodeEditorKey}

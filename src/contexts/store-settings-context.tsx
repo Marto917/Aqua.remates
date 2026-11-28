@@ -25,6 +25,10 @@ const DEFAULTS: StoreSettingsData = {
   storeInstagram: null,
   storeTiktok: null,
   storeAddress: null,
+  branchCentralName: "Casa central",
+  branchSecondaryName: null,
+  branchSecondaryAddress: null,
+  christmasDecorEnabled: false,
 };
 
 const StoreSettingsContext = createContext<StoreSettingsData>(DEFAULTS);

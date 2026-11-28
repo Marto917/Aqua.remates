@@ -30,6 +30,10 @@ export type StoreSettingsData = {
   storeInstagram: string | null;
   storeTiktok: string | null;
   storeAddress: string | null;
+  branchCentralName: string | null;
+  branchSecondaryName: string | null;
+  branchSecondaryAddress: string | null;
+  christmasDecorEnabled: boolean;
 };
 
 const DEFAULTS: StoreSettingsData = {
@@ -52,6 +56,10 @@ const DEFAULTS: StoreSettingsData = {
   storeInstagram: null,
   storeTiktok: null,
   storeAddress: null,
+  branchCentralName: "Casa central",
+  branchSecondaryName: null,
+  branchSecondaryAddress: null,
+  christmasDecorEnabled: false,
 };
 
 /** Valores para crear la fila única en Prisma (sin objetos anidados). */
@@ -102,6 +110,10 @@ export async function getStoreSettings(): Promise<StoreSettingsData> {
       storeInstagram: row.storeInstagram,
       storeTiktok: row.storeTiktok,
       storeAddress: row.storeAddress,
+      branchCentralName: row.branchCentralName ?? "Casa central",
+      branchSecondaryName: row.branchSecondaryName,
+      branchSecondaryAddress: row.branchSecondaryAddress,
+      christmasDecorEnabled: row.christmasDecorEnabled ?? false,
     };
   } catch {
     return DEFAULTS;

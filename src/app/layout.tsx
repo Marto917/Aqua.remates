@@ -1,8 +1,21 @@
 import type { Metadata } from "next";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/app/providers";
 import { getStoreSettings } from "@/lib/store-settings";
 import { resolveProductImageUrl } from "@/lib/product-images";
+
+const aquaSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-aqua-sans",
+  display: "swap",
+});
+
+const aquaDisplay = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-aqua-display",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   let logoPath = "/logo-aqua.png";
@@ -30,8 +43,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
-      <body className="flex min-h-screen flex-col antialiased">
+    <html lang="es" className={`${aquaSans.variable} ${aquaDisplay.variable}`}>
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <Providers>{children}</Providers>
       </body>
     </html>

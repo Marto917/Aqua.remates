@@ -7,11 +7,15 @@ html {
 }
 
 body {
-  @apply bg-brand-muted text-slate-900 antialiased;
+  @apply bg-brand-muted font-sans text-slate-900 antialiased;
   padding-left: env(safe-area-inset-left, 0);
   padding-right: env(safe-area-inset-right, 0);
   /* clip evita scroll horizontal sin romper clics de header sticky / fixed */
   overflow-x: clip;
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(20, 184, 166, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(15, 118, 110, 0.06), transparent 50%);
+  background-attachment: fixed;
 }
 
 @keyframes cart-toast-in {
@@ -23,4 +27,30 @@ body {
     opacity: 1;
     transform: translate(-50%, 0);
   }
+}
+
+/* Decoración Navidad (solo si .aqua-xmas en body vía ChristmasDecor) */
+.aqua-xmas-banner {
+  background: linear-gradient(
+    90deg,
+    #7f1d1d 0%,
+    #14532d 35%,
+    #7f1d1d 70%,
+    #14532d 100%
+  );
+  background-size: 200% 100%;
+  animation: aqua-xmas-shine 12s linear infinite;
+}
+
+@keyframes aqua-xmas-shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.aqua-xmas .sticky.top-0 {
+  box-shadow: 0 1px 0 0 rgba(185, 28, 28, 0.15), 0 4px 16px rgba(15, 23, 42, 0.06);
 }

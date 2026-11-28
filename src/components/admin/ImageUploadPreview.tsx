@@ -65,6 +65,8 @@ export function ImageUploadPreview({
       <p className="text-sm font-medium text-slate-800">{label}</p>
       <p className="text-xs text-slate-500">
         Vista previa como en la {previewMode === "detail" ? "ficha del producto" : "grilla del catálogo"}.
+        Preferí foto del producto (fondo limpio). Evitá capturas de Mercado Libre: en la tienda se
+        muestra entera, sin recorte.
       </p>
       <div className={`relative w-full overflow-hidden rounded-lg bg-slate-100 ${aspectClass}`}>
         {displayUrl ? (

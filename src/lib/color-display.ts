@@ -5,7 +5,8 @@ export function colorLabelToDisplayName(label: string | null | undefined): strin
   const trimmed = label.trim();
   const byHex = COLOR_OPTIONS.find((c) => c.hex.toUpperCase() === trimmed.toUpperCase());
   if (byHex) return byHex.label;
-  if (trimmed.startsWith("#")) return trimmed;
+  // Nunca mostrar hex crudo al cliente
+  if (/^#([0-9a-f]{6})$/i.test(trimmed)) return "Color";
   return trimmed;
 }
 

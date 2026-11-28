@@ -7,8 +7,8 @@ import { ProductPriceBlock } from "@/components/ProductPriceBlock";
 import { ProductShareMenu } from "@/components/ProductShareMenu";
 import { useCart } from "@/contexts/cart-context";
 import { useStoreSettings } from "@/contexts/store-settings-context";
+import { colorLabelToDisplayName } from "@/lib/color-display";
 import { swatchColorForLabel } from "@/lib/color-swatch";
-import { formatDisplayWords } from "@/lib/display-text";
 import { resolveProductImageUrl } from "@/lib/product-images";
 import { getProductFreeShippingDisplay } from "@/lib/free-shipping";
 import { getProductPromoDisplay } from "@/lib/product-promo";
@@ -51,7 +51,7 @@ type ProductAddToCartProps = {
 
 function StarsDisplay({ rating }: { rating: number }) {
   return (
-    <span className="text-xl text-amber-400" aria-hidden>
+    <span className="text-base text-amber-400" aria-hidden>
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i}>{i < Math.round(rating) ? "★" : "☆"}</span>
       ))}
@@ -120,6 +120,8 @@ export function ProductAddToCart({
     return <p className="text-sm text-rose-600">No hay variantes disponibles.</p>;
   }
 
+  const colorName = colorLabelToDisplayName(selected.colorLabel);
+
   function handleVariantChange(id: string) {
     setVariantId(id);
     setGalleryIndex(0);
@@ -134,7 +136,7 @@ export function ProductAddToCart({
       variantId: selected.id,
       productId: product.id,
       productName: title,
-      colorLabel: formatDisplayWords(selected.colorLabel),
+      colorLabel: colorLabelToDisplayName(selected.colorLabel),
       imageUrl: resolveProductImageUrl(selected.imageUrl || product.imageUrl),
       categoryId: product.categoryId,
       listPrice: pricing.listPrice,
@@ -156,9 +158,9 @@ export function ProductAddToCart({
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
-      <div className="relative">
-        <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-50 lg:sticky lg:top-24">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start lg:gap-12">
+      <div className="relative space-y-3">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-slate-50 to-brand-muted/50 ring-1 ring-slate-200/70 lg:sticky lg:top-24">
           <ProductImage
             src={displayImage}
             alt={title}
@@ -167,11 +169,11 @@ export function ProductAddToCart({
             sizes="(max-width: 1024px) 100vw, 50vw"
             priority
           />
-          <div className="absolute right-3 top-3">
+          <div className="absolute right-3 top-3 z-10">
             <ProductShareMenu title={title} />
           </div>
           {promo.showBadge && promo.badgePercent ? (
-            <div className="absolute left-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-rose-600 text-sm font-bold text-white shadow-md">
+            <div className="absolute left-3 top-3 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-rose-600 text-sm font-bold text-white shadow-md">
               -{promo.badgePercent}%
             </div>
           ) : null}
@@ -180,7 +182,7 @@ export function ProductAddToCart({
               <button
                 type="button"
                 onClick={prevImage}
-                className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-slate-800 shadow hover:bg-white"
+                className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-slate-800 shadow-md ring-1 ring-slate-200/80 hover:bg-white"
                 aria-label="Foto anterior"
               >
                 ‹
@@ -188,7 +190,7 @@ export function ProductAddToCart({
               <button
                 type="button"
                 onClick={nextImage}
-                className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-xl text-slate-800 shadow hover:bg-white"
+                className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-slate-800 shadow-md ring-1 ring-slate-200/80 hover:bg-white"
                 aria-label="Foto siguiente"
               >
                 ›
@@ -197,14 +199,16 @@ export function ProductAddToCart({
           ) : null}
         </div>
         {galleryImages.length > 1 ? (
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          <div className="flex gap-2 overflow-x-auto pb-1">
             {galleryImages.map((img, idx) => (
               <button
                 key={`${img.imageUrl}-${idx}`}
                 type="button"
                 onClick={() => setGalleryIndex(idx)}
-                className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 ${
-                  galleryIndex === idx ? "border-brand-dark" : "border-slate-200"
+                className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-slate-50 ring-2 transition ${
+                  galleryIndex === idx
+                    ? "ring-brand-dark"
+                    : "ring-slate-200/80 hover:ring-slate-300"
                 }`}
               >
                 <ProductImage
@@ -218,18 +222,21 @@ export function ProductAddToCart({
             ))}
           </div>
         ) : null}
-        <p className="mt-2 text-xs text-slate-500">
-          Categoría: <span className="font-medium text-slate-700">{categoryLabel}</span>
-        </p>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-6 lg:pt-1">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-dark">{categoryLabel}</p>
-          <h1 className="mt-1 text-2xl font-bold uppercase tracking-wide text-slate-900 sm:text-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-brand-dark/80">
+            {categoryLabel}
+          </p>
+          <h1 className="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-[2rem]">
             {title}
           </h1>
-          <p className="mt-2 text-sm text-slate-600">{shortDescription}</p>
+          {shortDescription ? (
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+              {shortDescription}
+            </p>
+          ) : null}
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-sm">
@@ -237,12 +244,18 @@ export function ProductAddToCart({
             <>
               <StarsDisplay rating={reviewAverage} />
               <span className="font-semibold text-slate-800">{reviewAverage.toFixed(1)}</span>
-              <a href="#opiniones-producto" className="text-brand-dark underline">
-                Leer las {reviewCount} calificaciones
+              <a
+                href="#opiniones-producto"
+                className="font-medium text-brand-dark underline-offset-2 hover:underline"
+              >
+                {reviewCount} {reviewCount === 1 ? "calificación" : "calificaciones"}
               </a>
             </>
           ) : (
-            <a href="#opiniones-producto" className="text-brand-dark underline">
+            <a
+              href="#opiniones-producto"
+              className="text-sm font-medium text-brand-dark underline-offset-2 hover:underline"
+            >
               Sé el primero en calificar
             </a>
           )}
@@ -254,57 +267,60 @@ export function ProductAddToCart({
           <FreeShippingBadge display={freeShipping} variant="inline" />
         ) : null}
 
-        <div>
-          <p className="mb-2 text-sm font-semibold text-slate-800">Color</p>
-          <div className="flex flex-wrap gap-2">
+        <div className="space-y-3 border-t border-slate-200/80 pt-5">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="text-sm font-semibold text-slate-800">Color</p>
+            <p className="text-sm text-slate-600">{colorName}</p>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
             {variants.map((v) => {
               const isPicked = v.id === variantId;
               const bg = swatchColorForLabel(v.colorLabel);
+              const name = colorLabelToDisplayName(v.colorLabel);
               return (
                 <button
                   key={v.id}
                   type="button"
                   onClick={() => handleVariantChange(v.id)}
-                  title={formatDisplayWords(v.colorLabel)}
-                  aria-label={`Color ${formatDisplayWords(v.colorLabel)}`}
-                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 transition ${
+                  title={name}
+                  aria-label={`Color ${name}`}
+                  aria-pressed={isPicked}
+                  className={`flex h-11 w-11 items-center justify-center rounded-full border-2 shadow-[inset_0_0_0_1px_rgba(15,23,42,0.08)] transition ${
                     isPicked
-                      ? "border-brand-dark ring-2 ring-brand/50 ring-offset-2"
-                      : "border-slate-200 hover:border-slate-400"
+                      ? "border-brand-dark ring-2 ring-brand/40 ring-offset-2"
+                      : "border-white hover:border-slate-300"
                   }`}
                   style={{ backgroundColor: bg }}
                 />
               );
             })}
           </div>
-          <p className="mt-2 text-sm text-slate-600">
-            Seleccionado:{" "}
-            <span className="font-medium text-slate-900">
-              {formatDisplayWords(selected.colorLabel)}
-            </span>
-          </p>
         </div>
 
-        <label className="flex w-fit items-center gap-3 text-sm font-medium text-slate-800">
-          Cantidad
-          <input
-            type="number"
-            min={1}
-            value={qty}
-            onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
-            className="w-20 rounded-md border border-slate-200 px-2 py-2 text-center"
-          />
-        </label>
+        <div className="flex flex-wrap items-end gap-4 border-t border-slate-200/80 pt-5">
+          <label className="block text-sm font-semibold text-slate-800">
+            Cantidad
+            <input
+              type="number"
+              min={1}
+              value={qty}
+              onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
+              className="mt-2 block w-24 rounded-xl border border-slate-200 bg-white px-3 py-3 text-center text-base font-medium shadow-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+            />
+          </label>
+        </div>
 
         <button
           type="button"
           disabled={!hydrated}
           onClick={handleAdd}
-          className={`w-full rounded-md py-4 text-base font-bold uppercase tracking-wide text-white shadow-md transition disabled:opacity-60 ${
-            added ? "bg-emerald-600 hover:bg-emerald-700" : "bg-brand hover:bg-brand-dark"
+          className={`w-full rounded-full py-4 text-base font-semibold tracking-wide text-white shadow-md transition disabled:opacity-60 ${
+            added
+              ? "bg-emerald-600 hover:bg-emerald-700"
+              : "bg-brand hover:bg-brand-dark hover:shadow-lg"
           }`}
         >
-          {!hydrated ? "Cargando carrito…" : added ? "✓ Agregado al carrito" : "Agregar al carrito"}
+          {!hydrated ? "Cargando carrito…" : added ? "Agregado al carrito" : "Agregar al carrito"}
         </button>
       </div>
     </div>

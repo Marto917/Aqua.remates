@@ -28,6 +28,10 @@ export default async function AdminConfiguracionPage() {
           storeInstagram: settings.storeInstagram,
           storeTiktok: settings.storeTiktok,
           storeAddress: settings.storeAddress,
+          branchCentralName: settings.branchCentralName,
+          branchSecondaryName: settings.branchSecondaryName,
+          branchSecondaryAddress: settings.branchSecondaryAddress,
+          christmasDecorEnabled: settings.christmasDecorEnabled,
         }}
       />
       <AdminStoreSettingsForm initial={settings} canEditBank={canEditBank} />

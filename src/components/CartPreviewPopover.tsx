@@ -36,7 +36,7 @@ export function CartPreviewPopover({ onClose }: Props) {
                     src={resolveProductImageUrl(line.imageUrl)}
                     alt=""
                     fill
-                    className="object-cover"
+                    className="object-contain"
                     unoptimized
                   />
                 </div>

@@ -28,7 +28,7 @@ export function CartToast() {
             src={resolveProductImageUrl(toast.imageUrl)}
             alt=""
             fill
-            className="object-cover"
+            className="object-contain"
             unoptimized
           />
         </div>

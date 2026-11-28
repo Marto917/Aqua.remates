@@ -607,6 +607,15 @@ model StoreSettings {
   storePhone               String?
   storeInstagram           String?
   storeTiktok              String?
+  /// Dirección casa central (retiro / referencia). Compat: campo histórico.
   storeAddress             String?
+  /// Nombre visible de la casa central (ej. "Casa central").
+  branchCentralName        String?  @default("Casa central")
+  /// Nombre de la segunda sucursal.
+  branchSecondaryName      String?
+  /// Dirección de la segunda sucursal (solo informativa; retiro sigue en central).
+  branchSecondaryAddress   String?
+  /// Decoración estacional de Navidad en la tienda (apagable desde config).
+  christmasDecorEnabled    Boolean  @default(false)
   updatedAt               DateTime @updatedAt
 }

@@ -145,9 +145,13 @@ export default async function ProductDetailPage({ params, searchParams }: PagePr
         reviewCount={reviewCount}
       />
 
-      <section className="rounded-xl border border-slate-100 bg-white p-5 sm:p-6">
-        <h2 className="text-lg font-semibold uppercase tracking-wide text-slate-900">Descripción</h2>
-        <p className="mt-3 whitespace-pre-wrap leading-relaxed text-slate-600">{desc}</p>
+      <section className="rounded-2xl border border-slate-200/70 bg-white/90 p-5 shadow-sm sm:p-7">
+        <h2 className="font-display text-xl font-semibold tracking-tight text-slate-900">
+          Descripción
+        </h2>
+        <p className="mt-3 whitespace-pre-wrap text-[15px] leading-relaxed text-slate-600">
+          {desc}
+        </p>
       </section>
 
       <SimilarProducts

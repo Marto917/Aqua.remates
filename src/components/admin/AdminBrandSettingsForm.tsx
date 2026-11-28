@@ -9,6 +9,10 @@ type BrandContact = {
   storeInstagram: string | null;
   storeTiktok: string | null;
   storeAddress: string | null;
+  branchCentralName?: string | null;
+  branchSecondaryName?: string | null;
+  branchSecondaryAddress?: string | null;
+  christmasDecorEnabled?: boolean;
 };
 
 type Props = {
@@ -23,6 +27,10 @@ export function AdminBrandSettingsForm({ logoUrl: initialLogo, contact: initialC
     storeInstagram: initialContact.storeInstagram ?? "",
     storeTiktok: initialContact.storeTiktok ?? "",
     storeAddress: initialContact.storeAddress ?? "",
+    branchCentralName: initialContact.branchCentralName ?? "Casa central",
+    branchSecondaryName: initialContact.branchSecondaryName ?? "",
+    branchSecondaryAddress: initialContact.branchSecondaryAddress ?? "",
+    christmasDecorEnabled: Boolean(initialContact.christmasDecorEnabled),
   });
   const [logoSaving, setLogoSaving] = useState(false);
   const [contactSaving, setContactSaving] = useState(false);
@@ -54,7 +62,16 @@ export function AdminBrandSettingsForm({ logoUrl: initialLogo, contact: initialC
     const res = await fetch("/api/admin/brand-contact", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(contact),
+      body: JSON.stringify({
+        storePhone: contact.storePhone,
+        storeInstagram: contact.storeInstagram,
+        storeTiktok: contact.storeTiktok,
+        storeAddress: contact.storeAddress,
+        branchCentralName: contact.branchCentralName,
+        branchSecondaryName: contact.branchSecondaryName,
+        branchSecondaryAddress: contact.branchSecondaryAddress,
+        christmasDecorEnabled: contact.christmasDecorEnabled,
+      }),
     });
     const data = (await res.json()) as { error?: string };
     setContactSaving(false);
@@ -108,9 +125,10 @@ export function AdminBrandSettingsForm({ logoUrl: initialLogo, contact: initialC
       </form>
 
       <form onSubmit={onContactSubmit} className="space-y-4 rounded-xl border bg-white p-5">
-        <h2 className="font-semibold text-slate-900">Contacto y sucursal</h2>
+        <h2 className="font-semibold text-slate-900">Contacto y sucursales</h2>
         <p className="text-sm text-slate-600">
-          Aparece en el pie de página de la tienda. Instagram/TikTok: URL completa o @usuario.
+          Aparece en el pie, contacto y locales. El retiro de pedidos sigue siendo solo en la casa
+          central.
         </p>
         <label className="block text-sm text-slate-700">
           Teléfono / WhatsApp
@@ -139,16 +157,71 @@ export function AdminBrandSettingsForm({ logoUrl: initialLogo, contact: initialC
             placeholder="@aqua.remates o URL"
           />
         </label>
-        <label className="block text-sm text-slate-700">
-          Dirección casa central (retiro / referencia)
-          <textarea
-            className="mt-1 w-full rounded-md border px-3 py-2"
-            rows={2}
-            value={contact.storeAddress}
-            onChange={(e) => setContact({ ...contact, storeAddress: e.target.value })}
-            placeholder="Calle, número, ciudad"
+
+        <div className="space-y-3 rounded-lg border border-brand/25 bg-brand-muted/40 p-4">
+          <p className="text-sm font-semibold text-slate-900">Casa central (retiro)</p>
+          <label className="block text-sm text-slate-700">
+            Nombre
+            <input
+              className="mt-1 w-full rounded-md border px-3 py-2"
+              value={contact.branchCentralName}
+              onChange={(e) => setContact({ ...contact, branchCentralName: e.target.value })}
+              placeholder="Casa central"
+            />
+          </label>
+          <label className="block text-sm text-slate-700">
+            Dirección
+            <textarea
+              className="mt-1 w-full rounded-md border px-3 py-2"
+              rows={2}
+              value={contact.storeAddress}
+              onChange={(e) => setContact({ ...contact, storeAddress: e.target.value })}
+              placeholder="Calle, número, ciudad"
+            />
+          </label>
+        </div>
+
+        <div className="space-y-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <p className="text-sm font-semibold text-slate-900">Sucursal 2 (solo informativa)</p>
+          <label className="block text-sm text-slate-700">
+            Nombre
+            <input
+              className="mt-1 w-full rounded-md border px-3 py-2"
+              value={contact.branchSecondaryName}
+              onChange={(e) => setContact({ ...contact, branchSecondaryName: e.target.value })}
+              placeholder="Sucursal Norte / etc."
+            />
+          </label>
+          <label className="block text-sm text-slate-700">
+            Dirección
+            <textarea
+              className="mt-1 w-full rounded-md border px-3 py-2"
+              rows={2}
+              value={contact.branchSecondaryAddress}
+              onChange={(e) => setContact({ ...contact, branchSecondaryAddress: e.target.value })}
+              placeholder="Calle, número, ciudad"
+            />
+          </label>
+        </div>
+
+        <label className="flex items-start gap-3 rounded-lg border border-rose-200 bg-rose-50/80 px-4 py-3 text-sm text-slate-800">
+          <input
+            type="checkbox"
+            className="mt-1 h-4 w-4 rounded border-slate-300 text-brand focus:ring-brand"
+            checked={contact.christmasDecorEnabled}
+            onChange={(e) =>
+              setContact({ ...contact, christmasDecorEnabled: e.target.checked })
+            }
           />
+          <span>
+            <span className="font-semibold text-slate-900">Decoración Navidad</span>
+            <span className="mt-0.5 block text-xs text-slate-600">
+              Activa acentos navideños en la tienda. Desactivá cuando termine la campaña. El hero,
+              cinta y carrusel se cargan aparte en Promociones.
+            </span>
+          </span>
         </label>
+
         {contactError ? <p className="text-sm text-rose-600">{contactError}</p> : null}
         {contactMsg ? <p className="text-sm text-emerald-700">{contactMsg}</p> : null}
         <button

@@ -1,37 +1,64 @@
 import Link from "next/link";
 import { formatWhatsAppHref, normalizeSocialUrl } from "@/lib/brand-contact";
+import { getStoreBranches } from "@/lib/store-branches";
 import { getStoreSettings } from "@/lib/store-settings";
 
 export default async function ContactoPage() {
   const settings = await getStoreSettings();
   const phone = settings.storePhone?.trim() || "1161153502";
   const waHref = formatWhatsAppHref(phone);
-  const address = settings.storeAddress?.trim();
+  const branches = getStoreBranches(settings);
   const instagram =
     normalizeSocialUrl(settings.storeInstagram, "instagram") ??
     "https://www.instagram.com/aqua.remates/";
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-brand-dark sm:text-3xl">Contacto</h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-dark/70">
+          Aqua Remates
+        </p>
+        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+          Contacto
+        </h1>
+        <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base">
           Escribinos por WhatsApp o seguinos en redes. Te respondemos a la brevedad.
         </p>
       </div>
 
-      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="space-y-5 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-brand-muted/40 p-6 shadow-sm sm:p-8">
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Teléfono</h2>
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">Teléfono</h2>
           <p className="mt-1 text-lg font-medium text-slate-900">{phone}</p>
         </div>
-        {address ? (
+
+        {branches.length > 0 ? (
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Dirección</h2>
-            <p className="mt-1 text-slate-800">{address}</p>
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Sucursales
+            </h2>
+            <ul className="mt-3 space-y-3">
+              {branches.map((b) => (
+                <li
+                  key={`${b.name}-${b.address}`}
+                  className="rounded-xl border border-slate-200/80 bg-white/80 px-4 py-3"
+                >
+                  <p className="font-semibold text-slate-900">
+                    {b.name}
+                    {b.isPickup ? (
+                      <span className="ml-2 text-[10px] font-bold uppercase tracking-wide text-brand-dark">
+                        Retiro
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className="mt-1 text-sm text-slate-700">{b.address}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         ) : null}
-        <div className="flex flex-wrap gap-3 pt-2">
+
+        <div className="flex flex-wrap gap-3 pt-1">
           {waHref ? (
             <a
               href={waHref}

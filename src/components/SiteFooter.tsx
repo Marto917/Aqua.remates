@@ -3,6 +3,7 @@ import Link from "next/link";
 import packageJson from "../../package.json";
 import { formatWhatsAppHref, normalizeSocialUrl } from "@/lib/brand-contact";
 import { resolveProductImageUrl } from "@/lib/product-images";
+import { getStoreBranches } from "@/lib/store-branches";
 
 function SocialIconInstagram({ className }: { className?: string }) {
   return (
@@ -36,6 +37,9 @@ type Props = {
   storeInstagram?: string | null;
   storeTiktok?: string | null;
   storeAddress?: string | null;
+  branchCentralName?: string | null;
+  branchSecondaryName?: string | null;
+  branchSecondaryAddress?: string | null;
 };
 
 export function SiteFooter({
@@ -44,6 +48,9 @@ export function SiteFooter({
   storeInstagram,
   storeTiktok,
   storeAddress,
+  branchCentralName,
+  branchSecondaryName,
+  branchSecondaryAddress,
 }: Props) {
   const y = new Date().getFullYear();
   const phone = storePhone?.trim() || "1161153502";
@@ -51,7 +58,12 @@ export function SiteFooter({
   const instagram =
     normalizeSocialUrl(storeInstagram, "instagram") ?? "https://www.instagram.com/aqua.remates/";
   const tiktok = normalizeSocialUrl(storeTiktok, "tiktok");
-  const address = storeAddress?.trim();
+  const branches = getStoreBranches({
+    storeAddress,
+    branchCentralName,
+    branchSecondaryName,
+    branchSecondaryAddress,
+  });
   const customFooter = footerImageUrl?.trim();
 
   return (
@@ -104,8 +116,24 @@ export function SiteFooter({
             ) : (
               <span className="block">Tel / WhatsApp {phone}</span>
             )}
-            {address ? <span className="mt-2 block">{address}</span> : null}
           </p>
+          {branches.length > 0 ? (
+            <ul className="mt-4 space-y-3 text-left text-sm text-white/90">
+              {branches.map((b) => (
+                <li key={`${b.name}-${b.address}`} className="rounded-lg bg-white/5 px-3 py-2">
+                  <p className="font-semibold text-white">
+                    {b.name}
+                    {b.isPickup ? (
+                      <span className="ml-2 text-[10px] font-medium uppercase tracking-wide text-teal-200/90">
+                        Retiro
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className="mt-0.5 text-white/80">{b.address}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         <div className="mt-8 flex items-center justify-center gap-5 sm:gap-6">

@@ -4,8 +4,9 @@ import {
   qualifiesForFreeShipping,
 } from "@/lib/free-shipping";
 import {
+  computeShippingAmountForZone,
   detectShippingZone,
-  getShippingRateForZone,
+  estimateKmFromCaballito,
   getShippingRates,
   SHIPPING_ZONE_LABELS,
   type ShippingRates,
@@ -34,7 +35,15 @@ export type ShippingQuote = {
   subtotalAmount: number;
   totalAmount: number;
   error: string | null;
+  /** Distancia estimada desde Caballito (km). */
+  distanceKm: number | null;
+  /** Fuera de BA: el costo se coordina, no hay monto fijo. */
+  requiresAgreement: boolean;
+  agreementNote: string | null;
 };
+
+const OUTSIDE_AGREEMENT_NOTE =
+  "Fuera de la provincia de Buenos Aires el envío se acuerda entre partes. Te contactamos para coordinar costo y modalidad.";
 
 export function computeShippingQuote(input: ShippingQuoteInput): ShippingQuote {
   const freeShipping = input.freeShipping ?? DEFAULT_FREE_SHIPPING;
@@ -52,6 +61,9 @@ export function computeShippingQuote(input: ShippingQuoteInput): ShippingQuote {
       subtotalAmount,
       totalAmount: subtotalAmount,
       error: null,
+      distanceKm: null,
+      requiresAgreement: false,
+      agreementNote: null,
     };
   }
 
@@ -68,10 +80,38 @@ export function computeShippingQuote(input: ShippingQuoteInput): ShippingQuote {
       subtotalAmount,
       totalAmount: subtotalAmount,
       error: "No pudimos calcular el envío. Revisá el código postal.",
+      distanceKm: null,
+      requiresAgreement: false,
+      agreementNote: null,
     };
   }
 
-  const baseShippingAmount = getShippingRateForZone(zone, input.rates);
+  const distanceKm = estimateKmFromCaballito(input.postalCode ?? "", input.province);
+
+  if (zone === "OUTSIDE") {
+    return {
+      applies: true,
+      zone,
+      zoneLabel: SHIPPING_ZONE_LABELS.OUTSIDE,
+      baseShippingAmount: 0,
+      shippingAmount: 0,
+      freeShipping: false,
+      freeShippingReason: null,
+      subtotalAmount,
+      totalAmount: subtotalAmount,
+      error: null,
+      distanceKm: null,
+      requiresAgreement: true,
+      agreementNote: OUTSIDE_AGREEMENT_NOTE,
+    };
+  }
+
+  const baseShippingAmount = computeShippingAmountForZone(zone, input.rates ?? {
+    CABA: 6000,
+    PBA: 10_000,
+    OUTSIDE: 0,
+  }, distanceKm);
+
   const { free, reason } = qualifiesForFreeShipping(
     freeShipping,
     subtotalAmount,
@@ -82,7 +122,10 @@ export function computeShippingQuote(input: ShippingQuoteInput): ShippingQuote {
   return {
     applies: true,
     zone,
-    zoneLabel: SHIPPING_ZONE_LABELS[zone],
+    zoneLabel:
+      zone === "PBA" && distanceKm != null && distanceKm > 25
+        ? `${SHIPPING_ZONE_LABELS.PBA} (~${distanceKm} km desde Caballito)`
+        : SHIPPING_ZONE_LABELS[zone],
     baseShippingAmount,
     shippingAmount,
     freeShipping: free,
@@ -90,6 +133,9 @@ export function computeShippingQuote(input: ShippingQuoteInput): ShippingQuote {
     subtotalAmount,
     totalAmount: subtotalAmount + shippingAmount,
     error: null,
+    distanceKm,
+    requiresAgreement: false,
+    agreementNote: null,
   };
 }
 

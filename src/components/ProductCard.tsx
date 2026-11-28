@@ -101,8 +101,8 @@ export function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article className="group flex flex-col bg-white transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:ring-1 hover:ring-slate-200/80">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-50">
+    <article className="group flex flex-col overflow-hidden rounded-xl bg-white/95 shadow-sm ring-1 ring-slate-200/60 transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-gradient-to-b from-slate-50 to-brand-muted/40">
         <Link href={`/product/${product.slug}`} className="absolute inset-0 block">
           <ProductImage
             src={resolveProductImageUrl(active?.imageUrl || product.imageUrl)}
@@ -181,7 +181,7 @@ export function ProductCard({ product }: ProductCardProps) {
         ) : null}
 
         <div className="space-y-1 px-2 pb-3 text-center sm:px-3">
-          <h3 className="text-sm font-bold uppercase tracking-wide text-slate-900 sm:text-base">
+          <h3 className="font-display text-sm font-semibold tracking-tight text-slate-900 sm:text-base">
             {displayName}
           </h3>
           <p className="line-clamp-1 text-xs text-slate-500">{shortDesc}</p>

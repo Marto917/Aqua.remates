@@ -132,7 +132,7 @@ export function NavSearch({ onOpenChange }: Props) {
                           src={resolveProductImageUrl(item.imageUrl)}
                           alt=""
                           fill
-                          className="object-cover"
+                          className="object-contain"
                           sizes="56px"
                           unoptimized
                         />

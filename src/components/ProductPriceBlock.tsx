@@ -13,39 +13,6 @@ type Props = {
   showMercadoPago?: boolean;
 };
 
-function PriceColumn({
-  amount,
-  label,
-  size,
-}: {
-  amount: string;
-  label: string;
-  size: "card" | "detail";
-}) {
-  const amountClass =
-    size === "detail"
-      ? "text-2xl font-bold text-slate-900 sm:text-3xl"
-      : "text-base font-bold text-slate-800 sm:text-lg";
-
-  const labelClass =
-    size === "detail"
-      ? "mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500"
-      : "text-[10px] font-semibold uppercase tracking-wide text-slate-500";
-
-  return (
-    <div
-      className={
-        size === "detail"
-          ? "rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-center"
-          : "rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-center"
-      }
-    >
-      <p className={amountClass}>{amount}</p>
-      <p className={labelClass}>{label}</p>
-    </div>
-  );
-}
-
 export function ProductPriceBlock({
   product,
   size = "card",
@@ -58,51 +25,33 @@ export function ProductPriceBlock({
   const displayPrice = promo.showPromoPrice ? promo.promoPriceFormatted! : transferFormatted;
   const transferLabel = promo.showPromoPrice ? "Promo transferencia" : "Con transferencia";
 
-  const pricesRow = (
-    <div
-      className={
-        size === "detail"
-          ? "flex flex-wrap items-stretch justify-start gap-4 sm:gap-6"
-          : "flex flex-wrap items-stretch justify-center gap-3"
-      }
-    >
-      {showListAndTransfer ? (
-        <PriceColumn amount={listFormatted} label="Precio de lista" size={size} />
-      ) : null}
-      <div className="text-center">
-        <p
-          className={
-            size === "detail"
-              ? showListAndTransfer
-                ? "text-2xl font-bold text-brand sm:text-3xl"
-                : "text-2xl font-bold text-slate-900 sm:text-3xl"
-              : showListAndTransfer
-                ? "text-base font-bold text-brand sm:text-lg"
-                : "text-base font-bold text-slate-800 sm:text-lg"
-          }
-        >
-          {displayPrice}
-        </p>
-        <p
-          className={
-            size === "detail"
-              ? "mt-1 text-xs font-semibold uppercase tracking-wider text-brand-dark"
-              : "text-[10px] font-semibold uppercase tracking-wide text-brand-dark"
-          }
-        >
-          {transferLabel}
-        </p>
-      </div>
-    </div>
-  );
-
   if (size === "detail") {
     return (
-      <div className="space-y-3 border-b border-slate-100 pb-5">
-        {pricesRow}
+      <div className="space-y-3 rounded-2xl border border-brand/15 bg-gradient-to-br from-white to-brand-muted/50 p-5 shadow-sm">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+          <div>
+            <p className="font-display text-3xl font-semibold tracking-tight text-brand-dark sm:text-4xl">
+              {displayPrice}
+            </p>
+            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-dark/80">
+              {transferLabel}
+            </p>
+          </div>
+          {showListAndTransfer ? (
+            <div className="pb-1">
+              <p className="text-lg font-medium text-slate-400 line-through decoration-slate-300">
+                {listFormatted}
+              </p>
+              <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wide text-slate-500">
+                Precio de lista
+              </p>
+            </div>
+          ) : null}
+        </div>
         {showMercadoPago ? (
-          <p className="text-sm text-slate-600">
-            Con Mercado Pago: <span className="font-semibold text-slate-800">{mercadoPagoFormatted}</span>
+          <p className="border-t border-brand/10 pt-3 text-sm text-slate-600">
+            Mercado Pago:{" "}
+            <span className="font-semibold text-slate-800">{mercadoPagoFormatted}</span>
             <span className="text-slate-500"> (precio de lista)</span>
           </p>
         ) : null}
@@ -111,8 +60,22 @@ export function ProductPriceBlock({
   }
 
   return (
-    <div className="space-y-0.5">
-      {pricesRow}
+    <div className="space-y-0.5 text-center">
+      <p
+        className={
+          showListAndTransfer
+            ? "font-display text-base font-semibold text-brand-dark sm:text-lg"
+            : "font-display text-base font-semibold text-slate-900 sm:text-lg"
+        }
+      >
+        {displayPrice}
+      </p>
+      <p className="text-[10px] font-semibold uppercase tracking-wide text-brand-dark/80">
+        {transferLabel}
+      </p>
+      {showListAndTransfer ? (
+        <p className="text-[11px] text-slate-400 line-through">{listFormatted}</p>
+      ) : null}
     </div>
   );
 }

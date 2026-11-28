@@ -1,6 +1,6 @@
 # Handoff — dónde quedamos
 
-**Fecha de este handoff:** 6 sep 2026  
+**Fecha de este handoff:** 28 nov 2026  
 **Repo:** Aqua (Desktop / Railway → www.aquaremates.com.ar)  
 **Usuario / owner del proyecto:** Martín (Aqua Remates)
 
@@ -16,7 +16,37 @@ La tienda está en **producción** con catálogo grande (~500+ artículos), dobl
 
 ---
 
-## Trabajo reciente (hecho en sesiones previas)
+## Trabajo reciente (nov 2026)
+
+### Sucursales (solo display)
+- Campos: `branchCentralName`, `branchSecondaryName`, `branchSecondaryAddress` (+ `storeAddress` = central)
+- Footer, `/contacto`, `/locales` muestran ambas; retiro sigue solo en casa central
+- Admin: Configuración → Contacto y sucursales
+
+### Fotos producto
+- `ProductImage` default `object-contain` (anti capturas ML cortadas)
+- Notas en admin al subir imagen
+
+### Refresh UX
+- Fuentes: DM Sans + Fraunces (`next/font`), `font-display`
+- Home / nav / cards / contacto-locales más actuales
+
+### Navidad
+- `christmasDecorEnabled` en Configuración (checkbox)
+- Cinta superior liviana vía `ChristmasDecor` cuando está ON
+- Hero/carrusel/cinta de campaña se siguen cargando en Promociones
+
+Migración: `prisma/migrations/20261128180000_branches_and_christmas/`
+
+### Envíos por distancia (Caballito)
+- CABA: tarifa fija (base admin, default $6000)
+- PBA: base (default $10.000) + $250/km desde ~25 km de Caballito (tope $45.000)
+- Fuera de BA: **acuerdo entre partes** (sin monto fijo en checkout)
+- Lógica: `lib/shipping-zones.ts`, `lib/shipping-quote.ts`
+
+---
+
+## Trabajo anterior (hecho en sesiones previas)
 
 ### Seguridad / auth staff
 - Auth en settings admin, shipping lookup fail-closed (`SHIPPING_LOOKUP_KEY`)

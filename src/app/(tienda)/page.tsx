@@ -85,14 +85,25 @@ export default async function HomePage() {
         />
       ) : null}
 
-      <section id="buscar" className="scroll-mt-28 rounded-2xl border border-slate-100 bg-white px-4 py-4 shadow-sm sm:px-5">
+      <section
+        id="buscar"
+        className="scroll-mt-28 rounded-2xl border border-brand/10 bg-white/90 px-4 py-5 shadow-sm backdrop-blur-sm sm:px-6"
+      >
+        <p className="mb-3 text-center font-display text-xl font-semibold tracking-tight text-slate-900 sm:text-left sm:text-2xl">
+          Aqua Remates
+        </p>
+        <p className="mb-4 text-center text-sm text-slate-600 sm:text-left">
+          Encontrá ofertas claras para el hogar — minorista o mayorista.
+        </p>
         <HomeHeroSearch />
       </section>
 
       <section className="space-y-4">
-        <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-3 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
+        <div className="flex flex-col gap-3 border-b border-slate-200/60 pb-3 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left">
           <div className="mx-auto max-w-md sm:mx-0 sm:max-w-none">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Últimos lanzamientos</h2>
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+              Últimos lanzamientos
+            </h2>
             <p className="mt-1.5 text-balance text-sm text-slate-500">
               Los artículos más recientes del catálogo
             </p>
@@ -125,7 +136,9 @@ export default async function HomePage() {
 
       {rest.length > 0 ? (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold tracking-tight text-slate-900">Más destacados</h2>
+          <h2 className="font-display text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+            Más destacados
+          </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {rest.map((product) => (
               <ProductCard key={product.id} product={product} />

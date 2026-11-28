@@ -12,6 +12,10 @@ const config: Config = {
           muted: "var(--color-brand-muted, #f0fdfa)",
         },
       },
+      fontFamily: {
+        sans: ["var(--font-aqua-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-aqua-display)", "Georgia", "serif"],
+      },
     },
   },
   plugins: [],
