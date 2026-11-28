@@ -102,7 +102,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl bg-white/95 shadow-sm ring-1 ring-slate-200/60 transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25">
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-gradient-to-b from-slate-50 to-brand-muted/40">
+      <div className="aqua-xmas-card-media relative aspect-[3/4] w-full overflow-hidden bg-gradient-to-b from-slate-50 to-brand-muted/40">
         <Link href={`/product/${product.slug}`} className="absolute inset-0 block">
           <ProductImage
             src={resolveProductImageUrl(active?.imageUrl || product.imageUrl)}

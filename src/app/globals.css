@@ -34,12 +34,24 @@ body {
   background: linear-gradient(
     90deg,
     #7f1d1d 0%,
-    #14532d 35%,
-    #7f1d1d 70%,
-    #14532d 100%
+    #14532d 28%,
+    #92400e 52%,
+    #14532d 76%,
+    #7f1d1d 100%
   );
-  background-size: 200% 100%;
-  animation: aqua-xmas-shine 12s linear infinite;
+  background-size: 220% 100%;
+  animation: aqua-xmas-shine 14s linear infinite;
+  box-shadow: inset 0 -1px 0 rgba(253, 224, 71, 0.25);
+}
+
+.aqua-xmas-sparkle {
+  display: inline-block;
+  color: #fde68a;
+  animation: aqua-xmas-twinkle 2.4s ease-in-out infinite;
+}
+
+.aqua-xmas-sparkle:nth-child(3) {
+  animation-delay: 1.2s;
 }
 
 @keyframes aqua-xmas-shine {
@@ -47,10 +59,202 @@ body {
     background-position: 0% 50%;
   }
   100% {
-    background-position: 200% 50%;
+    background-position: 220% 50%;
   }
 }
 
+@keyframes aqua-xmas-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes aqua-xmas-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(12px, 110vh, 0);
+    opacity: 0.15;
+  }
+}
+
+.aqua-xmas-flake {
+  animation-name: aqua-xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.aqua-xmas-corner {
+  position: absolute;
+  width: 88px;
+  height: 88px;
+  opacity: 0.55;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(253, 224, 71, 0.55) 0 3px, transparent 4px),
+    radial-gradient(circle at 58% 42%, rgba(248, 113, 113, 0.45) 0 4px, transparent 5px),
+    radial-gradient(circle at 42% 62%, rgba(74, 222, 128, 0.4) 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 70%, rgba(253, 224, 71, 0.35) 0 2px, transparent 3px);
+  filter: blur(0.2px);
+}
+
+.aqua-xmas-corner--tl {
+  top: 4.5rem;
+  left: 0.25rem;
+}
+
+.aqua-xmas-corner--tr {
+  top: 4.5rem;
+  right: 0.25rem;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 640px) {
+  .aqua-xmas-corner {
+    width: 56px;
+    height: 56px;
+    opacity: 0.4;
+  }
+
+  .aqua-xmas-corner--tl,
+  .aqua-xmas-corner--tr {
+    top: 4rem;
+  }
+}
+
+/* Ambiente general */
+.aqua-xmas {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 12% -10%, rgba(185, 28, 28, 0.14), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 92% -8%, rgba(21, 128, 61, 0.14), transparent 52%),
+    radial-gradient(ellipse 50% 35% at 50% 0%, rgba(202, 138, 4, 0.1), transparent 60%),
+    radial-gradient(ellipse 120% 80% at 50% -30%, rgba(20, 184, 166, 0.08), transparent 55%);
+}
+
 .aqua-xmas .sticky.top-0 {
-  box-shadow: 0 1px 0 0 rgba(185, 28, 28, 0.15), 0 4px 16px rgba(15, 23, 42, 0.06);
+  border-bottom-color: rgba(185, 28, 28, 0.18);
+  box-shadow:
+    0 1px 0 0 rgba(202, 138, 4, 0.35),
+    0 4px 18px rgba(15, 23, 42, 0.07);
+}
+
+.aqua-xmas .sticky.top-0::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #7f1d1d 0%,
+    #ca8a04 25%,
+    #14532d 50%,
+    #ca8a04 75%,
+    #7f1d1d 100%
+  );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.aqua-xmas footer {
+  border-top-color: rgba(202, 138, 4, 0.35);
+  box-shadow: inset 0 2px 0 0 rgba(127, 29, 29, 0.45);
+}
+
+.aqua-xmas footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    #14532d 0%,
+    #ca8a04 35%,
+    #7f1d1d 65%,
+    #14532d 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Cards y bloques de la tienda */
+.aqua-xmas main article {
+  box-shadow:
+    0 1px 0 0 rgba(202, 138, 4, 0.12),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.aqua-xmas main article:hover {
+  box-shadow:
+    0 0 0 1px rgba(185, 28, 28, 0.12),
+    0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.aqua-xmas .aqua-xmas-card-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(127, 29, 29, 0.45) 20%,
+    rgba(202, 138, 4, 0.55) 50%,
+    rgba(20, 83, 45, 0.45) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.aqua-xmas main article:hover .aqua-xmas-card-media::after {
+  opacity: 1;
+}
+
+.aqua-xmas #buscar {
+  border-color: rgba(185, 28, 28, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(202, 138, 4, 0.12),
+    0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+.aqua-xmas #buscar::before {
+  content: "Temporada de regalos";
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9f1239;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aqua-xmas-banner,
+  .aqua-xmas-sparkle,
+  .aqua-xmas-flake {
+    animation: none !important;
+  }
+
+  .aqua-xmas-snow {
+    display: none;
+  }
 }
